@@ -57,7 +57,7 @@ const Alerts = () => {
     try {
       const response = await alertsAPI.scheduleAlerts({ enabled: alertConfig.enabled });
       showSuccess(response.data.message);
-    } catch (error) {
+    } catch {
       showError('Error al configurar alertas automáticas');
     } finally {
       setLoading(false);
@@ -73,7 +73,7 @@ const Alerts = () => {
       } else {
         showError(`Error en conexión SMTP: ${response.data.message}`);
       }
-    } catch (error) {
+    } catch {
       showError('Error al probar conexión SMTP');
     } finally {
       setLoading(false);

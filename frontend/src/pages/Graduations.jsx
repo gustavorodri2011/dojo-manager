@@ -38,7 +38,7 @@ const Graduations = () => {
       setGraduations(graduationsRes.data);
       setMembers(membersRes.data);
       setBelts(beltsRes.data);
-    } catch (error) {
+    } catch {
       showError('Error al cargar datos');
     } finally {
       setLoading(false);
@@ -60,7 +60,7 @@ const Graduations = () => {
       setEditingGraduation(null);
       resetForm();
       fetchData();
-    } catch (error) {
+    } catch {
       showError('Error al guardar la graduación');
     } finally {
       setLoading(false);
@@ -93,7 +93,7 @@ const Graduations = () => {
         await graduationsAPI.delete(id);
         showSuccess('Graduación eliminada correctamente');
         fetchData();
-      } catch (error) {
+      } catch {
         showError('Error al eliminar la graduación');
       }
     }

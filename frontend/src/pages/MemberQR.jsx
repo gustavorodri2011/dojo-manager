@@ -17,7 +17,7 @@ const MemberQR = () => {
     try {
       const response = await membersAPI.getAll({ active: true });
       setMembers(response.data);
-    } catch (error) {
+    } catch {
       showError('Error al cargar miembros');
     }
   };
@@ -33,7 +33,7 @@ const MemberQR = () => {
       const response = await qrAPI.generateMemberQR(selectedMember);
       setQrCode(response.data);
       showSuccess('QR generado correctamente');
-    } catch (error) {
+    } catch {
       showError('Error al generar QR');
     } finally {
       setLoading(false);

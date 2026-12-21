@@ -25,7 +25,7 @@ const QRCheckin = () => {
     try {
       const response = await classesAPI.getAll();
       setClasses(response.data.filter(c => c.isActive));
-    } catch (error) {
+    } catch {
       showError('Error al cargar clases');
     }
   };
@@ -53,7 +53,7 @@ const QRCheckin = () => {
       );
 
       await scannerRef.current.start();
-    } catch (error) {
+    } catch {
       showError('Error al iniciar cámara');
       setScanning(false);
     }
