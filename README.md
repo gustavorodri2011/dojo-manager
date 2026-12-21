@@ -118,6 +118,17 @@ DojoLM/
 └── docker-compose.yml
 ```
 
+## 🤖 Desarrollo asistido por IA
+
+El desarrollo de este proyecto está sujeto a pautas obligatorias:
+
+- [`AGENT.md`](AGENT.md) — contexto operativo: arquitectura, comandos, modelo de datos y mapa de la API.
+- [`INSTRUCTIONS.md`](INSTRUCTIONS.md) — **reglas obligatorias** (fuente única de verdad), incluida la verificación y autorización expresa de cada commit.
+- [`AGENTS.md`](AGENTS.md) — shim de compatibilidad para clientes que descubren ese nombre.
+- `opencode.json` — carga los documentos anteriores en cada sesión y exige aprobación antes de `git commit` / `git push`.
+
+Todo cambio se desarrolla en una rama (`feature/`, `fix/` o `docs/`) y se integra en `main` mediante Pull Request. Ningún commit se realiza sin autorización expresa previa, posterior a la revisión del contenido de los archivos.
+
 ## 🤝 Contribución
 
 1. Fork el proyecto
