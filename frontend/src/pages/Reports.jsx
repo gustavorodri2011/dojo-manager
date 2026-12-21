@@ -48,7 +48,7 @@ const Reports = () => {
 
       setReportData(response.data);
       showSuccess('Reporte generado correctamente');
-    } catch (error) {
+    } catch {
       showError('Error al generar el reporte');
     } finally {
       setLoading(false);
@@ -86,7 +86,7 @@ const Reports = () => {
       window.URL.revokeObjectURL(url);
 
       showSuccess('Reporte Excel descargado correctamente');
-    } catch (error) {
+    } catch {
       showError('Error al descargar el reporte');
     } finally {
       setLoading(false);

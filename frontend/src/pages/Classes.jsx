@@ -38,7 +38,7 @@ const Classes = () => {
       ]);
       setClasses(classesRes.data);
       setMembers(membersRes.data);
-    } catch (error) {
+    } catch {
       showError('Error al cargar datos');
     } finally {
       setLoading(false);
@@ -60,7 +60,7 @@ const Classes = () => {
       setEditingClass(null);
       resetForm();
       fetchData();
-    } catch (error) {
+    } catch {
       showError('Error al guardar la clase');
     } finally {
       setLoading(false);
@@ -94,7 +94,7 @@ const Classes = () => {
         await classesAPI.delete(id);
         showSuccess('Clase eliminada correctamente');
         fetchData();
-      } catch (error) {
+      } catch {
         showError('Error al eliminar la clase');
       }
     }
@@ -122,7 +122,7 @@ const Classes = () => {
       });
       
       setAttendances(memberAttendances);
-    } catch (error) {
+    } catch {
       showError('Error al cargar asistencia');
     }
   };
@@ -136,7 +136,7 @@ const Classes = () => {
       });
       showSuccess('Asistencia guardada correctamente');
       setShowAttendance(false);
-    } catch (error) {
+    } catch {
       showError('Error al guardar asistencia');
     }
   };

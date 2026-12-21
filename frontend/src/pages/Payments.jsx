@@ -27,7 +27,7 @@ const Payments = () => {
       window.URL.revokeObjectURL(url);
       
       showSuccess('Recibo descargado correctamente');
-    } catch (error) {
+    } catch {
       showError('Error al generar el recibo PDF');
     }
   };
@@ -60,11 +60,6 @@ const Payments = () => {
     } catch (error) {
       showError(error.response?.data?.message || 'Error al registrar el pago');
     }
-  };
-
-  const getCurrentMonth = () => {
-    const now = new Date();
-    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
   };
 
   if (loading) return <div className="text-center py-4 sm:py-8 text-sm sm:text-base">Cargando...</div>;

@@ -37,16 +37,11 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const login = async (credentials) => {
-    try {
-      const response = await authAPI.login(credentials);
-      const { token, user } = response.data;
-      localStorage.setItem('token', token);
-      setUser(user);
-      return user;
-    } catch (error) {
-      // Re-lanzar el error para que lo maneje el componente Login
-      throw error;
-    }
+    const response = await authAPI.login(credentials);
+    const { token, user } = response.data;
+    localStorage.setItem('token', token);
+    setUser(user);
+    return user;
   };
 
   const logout = () => {
