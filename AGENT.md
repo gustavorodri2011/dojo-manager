@@ -57,7 +57,7 @@ Dependencias declaradas en el frontend: react, react-router-dom, axios, chart.js
 | Preview del frontend | `cd frontend && pnpm start` (`vite preview --port 3000`) |
 | Comprobación de la API | `GET http://localhost:5000/api/health` |
 
-Notas: `backend/package.json` declara `build` como no-op y `test` como *placeholder* que falla a propósito; no hay suite de tests ni CI configurados.
+Notas: `backend/package.json` declara `build` como no-op y `test` como *placeholder* que falla a propósito; no hay suite de tests. El workflow `.github/workflows/ci.yml` ejecuta `pnpm lint` y `pnpm build` del frontend en push y PR a `main` (pnpm 10.10.0, Node 22).
 
 ## 5. Variables de entorno
 

@@ -78,7 +78,7 @@ Estas inconsistencias están detectadas. **NO DEBEN** replicarse en código nuev
 | --- | --- |
 | Nomenclatura | Coexisten "Dojo Manager", "Dojo Lanza Mexicana" y "DOJO LANZA MEXICO" |
 | Tooling | El script `dev` del backend usa `nodemon`, que no está en `devDependencies`; usar `pnpm start` hasta su corrección |
-| Calidad | No hay suite de tests (`pnpm test` del backend falla a propósito) ni workflows de CI |
+| Calidad | No hay suite de tests (`pnpm test` del backend falla a propósito); el workflow `.github/workflows/ci.yml` cubre solo lint y build del frontend |
 
 ## 10. Definition of Done
 
