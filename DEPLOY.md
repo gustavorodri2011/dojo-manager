@@ -17,7 +17,7 @@
 
 ### 3. Crear Backend Web Service
 1. Dashboard → New → Web Service
-2. Connect GitHub repository: `gustavorodri2011/dojo_lanza_mex`
+2. Connect GitHub repository: `gustavorodri2011/dojo-manager`
 3. Name: `dojo-backend`
 4. Root Directory: `backend`
 5. Environment: Node
@@ -41,7 +41,7 @@ ENCRYPTION_KEY=tu-clave-de-32-caracteres-para-encriptacion
 
 ### 4. Crear Frontend Static Site
 1. Dashboard → New → Static Site
-2. Connect GitHub repository: `gustavorodri2011/dojo_lanza_mex`
+2. Connect GitHub repository: `gustavorodri2011/dojo-manager`
 3. Name: `dojo-frontend`
 4. Root Directory: `frontend`
 5. Build Command: `pnpm install && pnpm build`

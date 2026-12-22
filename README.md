@@ -38,7 +38,7 @@ Sistema de gestión de cuotas para dojos de karate desarrollado con React, Node.
 ### 1. Clonar repositorio
 ```bash
 git clone <repository-url>
-cd DojoLM
+cd dojo-manager
 ```
 
 ### 2. Backend Setup
@@ -82,7 +82,8 @@ pnpm dev
 ```
 
 ### Acceso
-- Frontend: http://localhost:3000
+- Frontend (desarrollo): http://localhost:5173
+- Frontend (preview con `pnpm start`): http://localhost:3000
 - Backend API: http://localhost:5000
 - Usuario por defecto: `admin` / `admin123`
 
@@ -100,7 +101,7 @@ Ver [API_ENDPOINTS.md](backend/API_ENDPOINTS.md) para documentación completa de
 ## 🗂️ Estructura del Proyecto
 
 ```
-DojoLM/
+dojo-manager/
 ├── backend/
 │   ├── src/
 │   │   ├── controllers/

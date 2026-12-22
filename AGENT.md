@@ -123,8 +123,8 @@ Base: `/api`. Todas las rutas salvo `POST /auth/login` y `GET /health` pasan por
 ## 10. Documentación y respaldo de chats
 
 - `README.md`: características, tecnologías, instalación, ejecución y estructura.
-- `backend/API_ENDPOINTS.md`: documentación de endpoints (parcial).
-- `DEPLOY.md`: guía de despliegue en Render (referencia un repositorio antiguo, `dojo_lanza_mex`).
+- `backend/API_ENDPOINTS.md`: documentación completa de endpoints.
+- `DEPLOY.md`: guía de despliegue en Render (PostgreSQL, backend y frontend).
 - `docs/chat-backup-strategy.md` y `docs/chats/README.md`: estrategia de respaldo de sesiones de desarrollo; nomenclatura `YYYY-MM-DD-tema.json` en `sessions/` y resúmenes `YYYY-MM-DD-tema-summary.md` en `summaries/`.
 - `backup-chat.bat`: copia `chat-history-*.json` a `docs/chats/sessions/` pidiendo el tema por consola.
 

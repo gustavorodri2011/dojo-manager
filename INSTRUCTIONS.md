@@ -77,9 +77,8 @@ Estas inconsistencias están detectadas. **NO DEBEN** replicarse en código nuev
 | Ámbito | Situación detectada |
 | --- | --- |
 | `services/cronService.js` | `findOverdueMembers` consulta `status: 'active'` y `Payment.month` / `Payment.year`, pero los modelos usan `isActive` y `monthYear` (`YYYY-MM`) |
-| Cifrado | Varios controllers (`qrController`, `alertController`, `paymentController`, `reportsController`) llaman `decrypt()` sobre datos que el hook `afterFind` ya descifra |
+| Cifrado | Solo los controllers que consultan `Member` directamente (`qrController`, `alertController`, `reportsController`) llaman `decrypt()` de más: el hook `afterFind` ya descifra esos resultados. Los `decrypt()` sobre miembros cargados con `include` (`classController`, `graduationController`, `paymentController`, `reportsController`) son **necesarios**, porque Sequelize v6 no ejecuta `afterFind` en modelos incluidos |
 | Seguridad | `utils/encryption.js` admite una clave por defecto hardcodeada; `emailService.js` tiene `debug: true`, logs de configuración y `tls.rejectUnauthorized: false` |
-| Documentación | `backend/API_ENDPOINTS.md` cubre solo 4 de los 10 grupos de rutas; `DEPLOY.md` referencia el repositorio antiguo `dojo_lanza_mex`; `README.md` indica puerto 3000 mientras Vite usa 5173 |
 | Nomenclatura | Coexisten "Dojo Manager", "Dojo Lanza Mexicana" y "DOJO LANZA MEXICO" |
 | Calidad | No hay suite de tests (`pnpm test` del backend falla a propósito) ni workflows de CI |
 
