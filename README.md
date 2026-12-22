@@ -10,6 +10,7 @@ Sistema de gestión de cuotas para dojos de karate desarrollado con React, Node.
 - **Autenticación JWT**: Sistema seguro de login
 - **Encriptación**: Datos sensibles protegidos con AES-256
 - **Interfaz Moderna**: React con Tailwind CSS y SweetAlert2
+- **Marca configurable**: nombre del dojo y logo desde un archivo local del backend
 
 ## 🛠️ Tecnologías
 
@@ -61,6 +62,8 @@ docker-compose up -d
 # Copiar y configurar .env en backend/
 cp .env.example .env
 ```
+
+**Marca del dojo:** se configura en `backend/.env` con `DOJO_NAME` (por defecto `Dojo Manager`) y `DOJO_LOGO_PATH` (por defecto `assets/logo_mirai.png`, un archivo de imagen dentro del backend; ver `backend/assets/README.md`). No hace falta ninguna URL pública: si el archivo no existe se muestra el emoji 🥋. El backend es la fuente única: entrega el logo como data URI en `GET /api/health` al arrancar y en `GET /api/config` (autenticado) tras iniciar sesión, y la aplica en el Login, la navegación, el título y favicon del navegador, los recibos PDF, los correos y los reportes Excel. Cambiar estas variables **no requiere reconstruir el frontend**.
 
 ### 5. Frontend Setup
 ```bash

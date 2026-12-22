@@ -6,7 +6,7 @@
 
 ## 1. Propósito y dominio
 
-Sistema de gestión para un dojo de karate: control de cuotas mensuales, miembros, cinturones, graduaciones, clases, asistencia, check-in por QR, alertas por correo, estadísticas y reportes. El código y la documentación usan indistintamente los nombres "Dojo Manager", "Dojo Lanza Mexicana" y "DOJO LANZA MEXICO".
+Sistema de gestión para un dojo de karate: control de cuotas mensuales, miembros, cinturones, graduaciones, clases, asistencia, check-in por QR, alertas por correo, estadísticas y reportes. El nombre y el logo del dojo se configuran con `DOJO_NAME` y `DOJO_LOGO_PATH` en el backend (por defecto "Dojo Manager" y el archivo `backend/assets/logo_mirai.png`); el frontend obtiene la marca como data URI de `GET /api/health` al arrancar y de `GET /api/config` con sesión iniciada.
 
 ## 2. Arquitectura
 
@@ -26,9 +26,10 @@ Dependencias declaradas en el frontend: react, react-router-dom, axios, chart.js
 | Ruta | Contenido |
 | --- | --- |
 | `backend/src/server.js` | Arranque, middlewares globales, registro de rutas, health check, manejo de errores/404, `SIGTERM` |
-| `backend/src/config/` | `database.js` (Sequelize), `seeder.js` (admin por defecto), `beltSeeder.js` (13 niveles) |
+| `backend/src/config/` | `database.js` (Sequelize), `seeder.js` (admin por defecto), `beltSeeder.js` (13 niveles), `dojoConfig.js` (nombre y logo del dojo) |
+| `backend/assets/` | `logo_mirai.png` (logo del dojo) y `README.md` con las indicaciones del logo local |
 | `backend/src/models/` | `User`, `Member`, `Payment`, `Class`, `Attendance`, `Graduation`, `BeltLevel`; asociaciones y `syncModels` en `index.js` |
-| `backend/src/routes/` | `auth`, `members`, `payments`, `alerts`, `stats`, `reports`, `classes`, `graduations`, `belts`, `qr` |
+| `backend/src/routes/` | `auth`, `members`, `payments`, `alerts`, `stats`, `reports`, `classes`, `graduations`, `belts`, `qr`, `config` |
 | `backend/src/controllers/` | Lógica por dominio, un archivo por grupo de rutas |
 | `backend/src/middleware/auth.js` | Verificación JWT y carga de `req.user` |
 | `backend/src/services/` | `cronService.js`, `emailService.js`, `pdfService.js` |
@@ -36,9 +37,10 @@ Dependencias declaradas en el frontend: react, react-router-dom, axios, chart.js
 | `backend/src/scripts/` | Utilidades: `migrateEncryption`, `resetDatabase`, `checkRawData`, `testEncryption`, `testMemberCreation`, `testMemberUpdate`, `testPaymentNames` |
 | `frontend/src/App.jsx` | Router y `ProtectedRoute` |
 | `frontend/src/context/AuthContext.jsx` | Sesión, token y logout |
+| `frontend/src/context/BrandingContext.jsx` | Nombre y logo del dojo desde `/api/health` y `/api/config`; título y favicon |
 | `frontend/src/services/api.js` | Cliente Axios, interceptores y espejo de todos los endpoints |
 | `frontend/src/pages/` | `Login`, `Dashboard`, `Members`, `Payments`, `Classes`, `Graduations`, `QRCheckin`, `MemberQR`, `Alerts`, `Reports` |
-| `frontend/src/components/` | `Layout`, `MemberForm`, `PaymentForm`, `charts/RevenueChart`, `charts/BeltChart` |
+| `frontend/src/components/` | `Layout`, `DojoBrand`, `MemberForm`, `PaymentForm`, `charts/RevenueChart`, `charts/BeltChart` |
 | `frontend/src/hooks/useAlert.js` | Notificaciones con SweetAlert2 |
 | `docs/` | `chat-backup-strategy.md`, `chats/README.md`, `chats/sessions/`, `chats/summaries/` |
 
@@ -63,10 +65,10 @@ Notas: `backend/package.json` declara `build` como no-op y `test` como *placehol
 
 Solo existen plantillas versionadas; los valores reales van en archivos `.env` ignorados por Git.
 
-- `backend/.env.example`: `PORT`, `NODE_ENV`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_SSL`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `ENCRYPTION_KEY`, `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_USER`, `EMAIL_PASS`.
+- `backend/.env.example`: `PORT`, `NODE_ENV`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_SSL`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `ENCRYPTION_KEY`, `DOJO_NAME`, `DOJO_LOGO_PATH`, `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_USER`, `EMAIL_PASS`.
 - `frontend/.env.example`: `VITE_API_URL=http://localhost:5000/api`.
 
-`frontend/src/services/api.js` usa `import.meta.env.VITE_API_URL` con fallback a `http://localhost:5000/api`. `backend/src/utils/encryption.js` **exige** `ENCRYPTION_KEY` (falla al arrancar si falta); `backend/src/middleware/auth.js` y `authController.js` usan `JWT_SECRET` / `JWT_EXPIRES_IN`. `backend/src/config/database.js` activa `dialectOptions.ssl` solo cuando `DB_SSL=true` (necesario para bases de datos externas con TLS como Neon; la DB local de desarrollo no usa SSL).
+`frontend/src/services/api.js` usa `import.meta.env.VITE_API_URL` con fallback a `http://localhost:5000/api`. `backend/src/utils/encryption.js` **exige** `ENCRYPTION_KEY` (falla al arrancar si falta); `backend/src/middleware/auth.js` y `authController.js` usan `JWT_SECRET` / `JWT_EXPIRES_IN`. `backend/src/config/database.js` activa `dialectOptions.ssl` solo cuando `DB_SSL=true` (necesario para bases de datos externas con TLS como Neon; la DB local de desarrollo no usa SSL). `backend/src/config/dojoConfig.js` lee `DOJO_NAME` (fallback `Dojo Manager`) y `DOJO_LOGO_PATH` (archivo local, por defecto `assets/logo_mirai.png`, PNG/JPEG de hasta 200 KB) y es la fuente única de la marca: expone `{ name, logoDataUrl }` a health y `/api/config`, y alimenta PDFs, correos (CID) y reportes Excel.
 
 ## 6. Modelo de datos e invariantes
 
@@ -89,7 +91,7 @@ Detalles de dominio:
 
 ## 7. Mapa de la API
 
-Base: `/api`. Todas las rutas salvo `POST /auth/login` y `GET /health` pasan por `middleware/auth.js`.
+Base: `/api`. Todas las rutas salvo `POST /auth/login` y `GET /health` pasan por `middleware/auth.js`. `GET /health` incluye el campo público `branding` con `{ name, logoDataUrl }` para la pantalla de login.
 
 | Grupo | Endpoints |
 | --- | --- |
@@ -102,23 +104,25 @@ Base: `/api`. Todas las rutas salvo `POST /auth/login` y `GET /health` pasan por
 | `qr` | `GET /member/:id`, `POST /checkin` |
 | `alerts` | `POST /send-overdue`, `POST /schedule`, `GET /test-email` |
 | `stats` | `GET /dashboard`, `/monthly-revenue`, `/belt-distribution`, `/payment-methods` |
+| `config` | `GET /` |
 | `reports` | `GET /income`, `/members`, `/overdue` (JSON o Excel con `format=excel`) |
 
-`backend/API_ENDPOINTS.md` documenta hoy solo `auth`, `members`, `payments` y `health`; el resto de grupos no está documentado ahí. El espejo en el frontend es `frontend/src/services/api.js`.
+`backend/API_ENDPOINTS.md` documenta los grupos de la API, incluidos `health` y `config`; el espejo en el frontend es `frontend/src/services/api.js`.
 
 ## 8. Servicios transversales
 
 - **Cifrado**: `backend/src/utils/encryption.js` + hooks de `Member`.
+- **Marca del dojo**: `backend/src/config/dojoConfig.js` lee el archivo local de `backend/assets/` (`DOJO_LOGO_PATH`) y expone `{ name, logoDataUrl }` (data URI) a `GET /api/config` y al `branding` de `GET /api/health`; `pdfService.js` lo incrusta en el recibo, `emailService.js` lo adjunta como imagen CID y el frontend lo usa en `<img>` y favicon.
 - **Correo**: `emailService.js` con nodemailer (SMTP, por defecto Gmail), plantilla HTML de recordatorio, envío masivo con pausa de 1 s y `testEmailConnection()`.
 - **Tareas programadas**: `cronService.js` con `node-cron`: revisión diaria 9:00 y recordatorio semanal viernes 10:00; `stopAllCronJobs()` en `SIGTERM`.
 - **PDF**: `pdfService.js` genera recibos con jsPDF.
 - **Excel**: `reportsController.js` usa `xlsx` con `generateExcelReport`.
 - **QR**: `qrController.js` genera con `qrcode` y registra asistencia; `pages/QRCheckin.jsx` escanea con `qr-scanner`.
-- **Frontend**: `Layout.jsx` con navegación móvil, `AuthContext` + `ProtectedRoute`, interceptor de Axios que añade el token y redirige a `/login` en 401, gráficos Chart.js, notificaciones SweetAlert2 vía `useAlert`.
+- **Frontend**: `Layout.jsx` con navegación móvil, `AuthContext` + `ProtectedRoute`, `BrandingContext` + `DojoBrand` para nombre y logo, interceptor de Axios que añade el token y redirige a `/login` en 401, gráficos Chart.js, notificaciones SweetAlert2 vía `useAlert`.
 
 ## 9. Despliegue
 
-`DEPLOY.md` describe el despliegue en Render en este orden: PostgreSQL → Web Service del backend (Root Directory `backend`, `pnpm install` / `pnpm start`, `PORT=10000`) → Static Site del frontend (Root Directory `frontend`, `pnpm install && pnpm build`, Publish Directory `dist`, `VITE_API_URL`). `backend/render.yaml` declara parcialmente el servicio backend. El plan gratuito de Render duerme el servicio tras 15 min de inactividad.
+`DEPLOY.md` describe el despliegue en Render en este orden: PostgreSQL → Web Service del backend (Root Directory `backend`, `pnpm install` / `pnpm start`, `PORT=10000`) → Static Site del frontend (Root Directory `frontend`, `pnpm install && pnpm build`, Publish Directory `dist`, `VITE_API_URL`). `backend/render.yaml` declara parcialmente el servicio backend. `DOJO_NAME` y `DOJO_LOGO_PATH` se configuran en el backend (el logo es un archivo del repo) y no requieren reconstruir el Static Site, aunque cambiar el archivo exige redesplegar el backend. El plan gratuito de Render duerme el servicio tras 15 min de inactividad.
 
 ## 10. Documentación y respaldo de chats
 

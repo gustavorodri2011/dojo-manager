@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import { useAlert } from '../hooks/useAlert';
+import DojoBrand from '../components/DojoBrand';
 
 const Login = () => {
   const [credentials, setCredentials] = useState({ username: '', password: '' });
@@ -32,7 +33,7 @@ const Login = () => {
     <div className="min-h-screen bg-gradient-to-br from-blue-900 to-purple-900 flex items-center justify-center">
       <div className="bg-white rounded-lg shadow-2xl p-8 max-w-md w-full mx-4">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-800 mb-2">🥋 Dojo Manager</h1>
+          <h1 className="text-3xl font-bold text-gray-800 mb-2"><DojoBrand imageClass="h-10 w-10" /></h1>
           <p className="text-gray-600">Iniciar Sesión</p>
         </div>
 

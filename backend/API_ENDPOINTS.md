@@ -292,7 +292,7 @@ Genera y descarga el recibo PDF de un pago específico.
 - Body: Archivo PDF del recibo
 
 **Contenido del PDF:**
-- Encabezado del dojo
+- Encabezado del dojo (nombre configurable y logo del archivo local si existe)
 - Información del miembro
 - Detalles del pago
 - Número de recibo
@@ -711,6 +711,23 @@ Reporte de miembros con pagos atrasados del período actual.
 
 ---
 
+## ⚙️ Configuración
+
+### GET /config
+Devuelve la configuración de marca del dojo. Requiere autenticación JWT.
+
+El nombre (`DOJO_NAME`) y el logo (`DOJO_LOGO_PATH`, archivo local del backend; por defecto `assets/logo_mirai.png`) se definen en las variables de entorno del backend; si no se configuran, `name` vale `Dojo Manager` y se usa el archivo `assets/logo_mirai.png` (`logoDataUrl` es `null` si el archivo no existe). El logo se entrega como data URI (`data:image/png;base64,...`) para no depender de una URL pública. Esta misma configuración se expone sin autenticación en el campo `branding` de `GET /health` para que la pantalla de login pueda mostrarla.
+
+**Response:**
+```json
+{
+  "name": "Dojo Manager",
+  "logoDataUrl": "data:image/png;base64,..."
+}
+```
+
+---
+
 ## 🏥 Health Check
 
 ### GET /health
@@ -721,6 +738,10 @@ Verifica el estado de la API.
 {
   "status": "OK",
   "message": "Dojo API is running",
+  "branding": {
+    "name": "Dojo Manager",
+    "logoDataUrl": "data:image/png;base64,..."
+  },
   "timestamp": "2024-10-16T10:30:00.000Z"
 }
 ```
@@ -762,7 +783,7 @@ Los siguientes campos se almacenan encriptados en la base de datos:
 
 ### Recibos de Pago
 Los recibos PDF incluyen:
-- Logo y nombre del dojo
+- Nombre del dojo (`DOJO_NAME`) y logo (`DOJO_LOGO_PATH`) si el archivo existe; se usa el mismo data URI que entrega `/api/config`
 - Datos del miembro (desencriptados)
 - Información completa del pago
 - Número de recibo único
@@ -770,4 +791,4 @@ Los recibos PDF incluyen:
 
 ---
 
-**Última actualización:** 21 de Diciembre, 2026
+**Última actualización:** 22 de Diciembre, 2026

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { Link, useLocation } from 'react-router-dom';
+import DojoBrand from './DojoBrand';
 
 const Layout = ({ children }) => {
   const { user, logout } = useAuth();
@@ -25,7 +26,7 @@ const Layout = ({ children }) => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between h-16">
             <div className="flex items-center">
-              <h1 className="text-lg sm:text-xl font-semibold text-gray-800">🥋 Dojo Manager</h1>
+              <h1 className="text-lg sm:text-xl font-semibold text-gray-800"><DojoBrand /></h1>
             </div>
             
             {/* Mobile menu button - Always visible */}

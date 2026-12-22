@@ -36,9 +36,13 @@ DB_SSL=true
 JWT_SECRET=tu-clave-jwt-super-secreta-para-produccion
 JWT_EXPIRES_IN=7d
 ENCRYPTION_KEY=tu-clave-de-32-caracteres-para-encriptacion
+DOJO_NAME=Mirai Dojo
+DOJO_LOGO_PATH=assets/logo_mirai.png
 ```
 
 **Importante:** `ENCRYPTION_KEY` es obligatoria (el backend falla al arrancar si falta) y debe mantenerse estable: cambiarla hace ilegibles los datos cifrados sin ejecutar antes `pnpm run migrate-encryption`. Ningún secreto se versiona; van solo en el dashboard.
+
+**Marca del dojo:** `DOJO_NAME` y `DOJO_LOGO_PATH` son opcionales; sin el primero se usa `Dojo Manager` y sin el segundo el archivo por defecto descrito abajo (si no existe el archivo, se muestra el emoji 🥋). El logo es un **archivo del repositorio** (`backend/assets/logo_mirai.png` por defecto, ver `backend/assets/README.md`): no se necesita ninguna URL pública. El backend lo entrega como data URI en `GET /api/health` y `GET /api/config`, lo incrusta en los recibos PDF y lo adjunta como imagen CID en los correos, así que es la fuente única de la marca (web, PDF, correos y reportes). Cambiar el nombre o el archivo **no exige reconstruir el Static Site**, pero sí redesplegar el backend.
 
 ### 4. Crear Frontend Static Site
 1. Dashboard → New → Static Site
@@ -61,7 +65,7 @@ NODE_VERSION=22.22.0
 3. ✅ Frontend (tercero, usar la URL real del backend)
 
 ### 6. Verificación:
-1. `GET https://<backend>/api/health` → `200 {"status":"OK",...}`
+1. `GET https://<backend>/api/health` → `200 {"status":"OK",...}` con el campo `branding` (`name` y `logoDataUrl`)
 2. En los logs del backend: `Database connected successfully`, `Database models synchronized`, `Belt levels seeded successfully`
 3. Abrir el frontend, iniciar sesión con `admin` / `admin123` y comprobar que `GET /api/belts` devuelve 13 cinturones
 4. Cambiar la contraseña del usuario admin por defecto

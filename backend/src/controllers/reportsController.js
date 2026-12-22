@@ -1,6 +1,7 @@
 const { Member, Payment, BeltLevel } = require('../models');
 const { Op } = require('sequelize');
 const { decrypt } = require('../utils/encryption');
+const { getDojoConfig } = require('../config/dojoConfig');
 const XLSX = require('xlsx');
 
 /**
@@ -214,6 +215,10 @@ const getOverdueReport = async (req, res) => {
  * Genera archivo Excel
  */
 const generateExcelReport = (res, filename, data, columns) => {
+  const { name } = getDojoConfig();
+  const safeName = name.replace(/[\\\/:*?"<>|\[\]\x00-\x1f\x7f]/g, '').trim() || 'Dojo';
+  const sheetName = safeName.slice(0, 31);
+
   const worksheet = XLSX.utils.json_to_sheet(
     data.map(item => {
       const row = {};
@@ -228,12 +233,12 @@ const generateExcelReport = (res, filename, data, columns) => {
   );
 
   const workbook = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(workbook, worksheet, 'Reporte');
+  XLSX.utils.book_append_sheet(workbook, worksheet, sheetName);
 
   const buffer = XLSX.write(workbook, { type: 'buffer', bookType: 'xlsx' });
 
   res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-  res.setHeader('Content-Disposition', `attachment; filename="${filename}_${new Date().toISOString().split('T')[0]}.xlsx"`);
+  res.setHeader('Content-Disposition', `attachment; filename="${safeName}_${filename}_${new Date().toISOString().split('T')[0]}.xlsx"`);
   res.send(buffer);
 };
 
