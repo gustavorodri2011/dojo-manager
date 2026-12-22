@@ -63,10 +63,10 @@ Notas: `backend/package.json` declara `build` como no-op y `test` como *placehol
 
 Solo existen plantillas versionadas; los valores reales van en archivos `.env` ignorados por Git.
 
-- `backend/.env.example`: `PORT`, `NODE_ENV`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `ENCRYPTION_KEY`, `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_USER`, `EMAIL_PASS`.
+- `backend/.env.example`: `PORT`, `NODE_ENV`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_SSL`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `ENCRYPTION_KEY`, `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_USER`, `EMAIL_PASS`.
 - `frontend/.env.example`: `VITE_API_URL=http://localhost:5000/api`.
 
-`frontend/src/services/api.js` usa `import.meta.env.VITE_API_URL` con fallback a `http://localhost:5000/api`. `backend/src/utils/encryption.js` **exige** `ENCRYPTION_KEY` (falla al arrancar si falta); `backend/src/middleware/auth.js` y `authController.js` usan `JWT_SECRET` / `JWT_EXPIRES_IN`.
+`frontend/src/services/api.js` usa `import.meta.env.VITE_API_URL` con fallback a `http://localhost:5000/api`. `backend/src/utils/encryption.js` **exige** `ENCRYPTION_KEY` (falla al arrancar si falta); `backend/src/middleware/auth.js` y `authController.js` usan `JWT_SECRET` / `JWT_EXPIRES_IN`. `backend/src/config/database.js` activa `dialectOptions.ssl` solo cuando `DB_SSL=true` (necesario para bases de datos externas con TLS como Neon; la DB local de desarrollo no usa SSL).
 
 ## 6. Modelo de datos e invariantes
 
