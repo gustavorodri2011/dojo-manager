@@ -13,7 +13,6 @@ const { encrypt } = require('../utils/encryption');
  */
 const getMembers = async (req, res) => {
   try {
-    console.log('🔍 Getting members with query:', req.query);
     const { search, belt, active } = req.query;
     const where = {};
 

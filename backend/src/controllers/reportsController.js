@@ -96,13 +96,13 @@ const getMembersReport = async (req, res) => {
       order: [['joinDate', 'DESC']]
     });
 
-    // Desencriptar datos
+    // El hook afterFind de Member ya entrega los datos en claro
     const decryptedMembers = members.map(member => ({
       id: member.id,
-      firstName: decrypt(member.firstName),
-      lastName: decrypt(member.lastName),
+      firstName: member.firstName,
+      lastName: member.lastName,
       email: member.email,
-      phone: decrypt(member.phone),
+      phone: member.phone,
       dateOfBirth: member.dateOfBirth,
       joinDate: member.joinDate,
       belt: member.belt?.name || 'Sin cinturón',
@@ -170,13 +170,13 @@ const getOverdueReport = async (req, res) => {
       }]
     });
 
-    // Desencriptar datos
+    // El hook afterFind de Member ya entrega los datos en claro
     const decryptedOverdue = overdueMembers.map(member => ({
       id: member.id,
-      firstName: decrypt(member.firstName),
-      lastName: decrypt(member.lastName),
+      firstName: member.firstName,
+      lastName: member.lastName,
       email: member.email,
-      phone: decrypt(member.phone),
+      phone: member.phone,
       belt: member.belt?.name || 'Sin cinturón',
       joinDate: member.joinDate,
       lastPayment: member.payments.length > 0 ? member.payments[0].paymentDate : null,

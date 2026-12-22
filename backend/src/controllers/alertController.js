@@ -1,6 +1,5 @@
 const { Member, Payment } = require('../models');
 const { sendBulkOverdueEmails, testEmailConnection } = require('../services/emailService');
-const { decrypt } = require('../utils/encryption');
 const { findOverdueMembers, initializeCronJobs, stopAllCronJobs } = require('../services/cronService');
 
 /**
@@ -35,14 +34,6 @@ const sendOverdueAlerts = async (req, res) => {
         noEmail: 0
       });
     }
-
-    // Desencriptar datos de miembros
-    overdueMembers.forEach(member => {
-      member.firstName = decrypt(member.firstName);
-      member.lastName = decrypt(member.lastName);
-      member.phone = decrypt(member.phone);
-      member.notes = decrypt(member.notes);
-    });
 
     // Enviar emails
     const results = await sendBulkOverdueEmails(overdueMembers, currentMonth);

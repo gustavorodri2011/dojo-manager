@@ -31,7 +31,7 @@
 3.1. **PROHIBIDO** versionar `.env`, tokens, claves, contraseñas reales o credenciales. Todo secreto **DEBE** provenir de variables de entorno y estar documentado como placeholder en el `.env.example` correspondiente.
 3.2. **PROHIBIDO** desactivar o eludir `middleware/auth.js`, `helmet`, CORS o las validaciones de `express-validator` en rutas existentes. Las rutas nuevas **DEBEN** usar `router.use(auth)` salvo `POST /auth/login` y `GET /api/health`.
 3.3. **PROHIBIDO** registrar en logs datos personales de miembros, contraseñas, tokens o configuración de correo con credenciales.
-3.4. **NO DEBE** cambiarse `ENCRYPTION_KEY` sin ejecutar y verificar `pnpm run migrate-encryption`; **NO DEBE** usarse la clave por defecto de `utils/encryption.js` fuera de desarrollo local.
+3.4. **NO DEBE** cambiarse `ENCRYPTION_KEY` sin ejecutar y verificar `pnpm run migrate-encryption`. `utils/encryption.js` **DEBE** fallar al arrancar si la variable no está definida: **PROHIBIDA** cualquier clave por defecto hardcodeada.
 3.5. **NO DEBE** reducirse el costo de bcrypt, la expiración de JWT por debajo de lo configurado ni añadir datos sensibles sin cifrar a la base de datos.
 3.6. Antes de publicar cualquier cambio, **DEBE** comprobarse que no hay secretos en el diff.
 
@@ -76,8 +76,6 @@ Estas inconsistencias están detectadas. **NO DEBEN** replicarse en código nuev
 
 | Ámbito | Situación detectada |
 | --- | --- |
-| Cifrado | Solo los controllers que consultan `Member` directamente (`qrController`, `alertController`, `reportsController`) llaman `decrypt()` de más: el hook `afterFind` ya descifra esos resultados. Los `decrypt()` sobre miembros cargados con `include` (`classController`, `graduationController`, `paymentController`, `reportsController`) son **necesarios**, porque Sequelize v6 no ejecuta `afterFind` en modelos incluidos |
-| Seguridad | `utils/encryption.js` admite una clave por defecto hardcodeada; `emailService.js` tiene `debug: true`, logs de configuración y `tls.rejectUnauthorized: false` |
 | Nomenclatura | Coexisten "Dojo Manager", "Dojo Lanza Mexicana" y "DOJO LANZA MEXICO" |
 | Tooling | El script `dev` del backend usa `nodemon`, que no está en `devDependencies`; usar `pnpm start` hasta su corrección |
 | Calidad | No hay suite de tests (`pnpm test` del backend falla a propósito) ni workflows de CI |

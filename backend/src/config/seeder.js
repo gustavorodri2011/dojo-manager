@@ -11,7 +11,7 @@ const createDefaultAdmin = async () => {
         email: 'admin@dojo.com',
         password: 'admin123'
       });
-      console.log('✅ Default admin user created (admin/admin123)');
+      console.log('✅ Default admin user created');
     }
   } catch (error) {
     console.error('❌ Error creating default admin:', error);

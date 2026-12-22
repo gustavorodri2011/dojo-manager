@@ -25,7 +25,6 @@ const migrateExistingData = async () => {
         await Member.update({
           firstName: encrypt(member.firstName),
           lastName: encrypt(member.lastName),
-          email: encrypt(member.email),
           phone: encrypt(member.phone),
           notes: encrypt(member.notes)
         }, {
@@ -34,7 +33,7 @@ const migrateExistingData = async () => {
           validate: false
         });
         
-        console.log(`✅ Encrypted member: ${member.firstName} ${member.lastName}`);
+        console.log(`✅ Encrypted member: ${member.id}`);
       } else {
         console.log(`⏭️  Skipped (already encrypted): ${member.id}`);
       }

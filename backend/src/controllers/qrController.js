@@ -1,6 +1,5 @@
 const QRCode = require('qrcode');
 const { Member, Attendance, Class, BeltLevel } = require('../models');
-const { decrypt } = require('../utils/encryption');
 
 const generateMemberQR = async (req, res) => {
   try {
@@ -29,8 +28,8 @@ const generateMemberQR = async (req, res) => {
       qrCode: qrCodeDataURL,
       member: {
         id: member.id,
-        firstName: decrypt(member.firstName),
-        lastName: decrypt(member.lastName),
+        firstName: member.firstName,
+        lastName: member.lastName,
         belt: member.belt?.name
       }
     });
@@ -86,8 +85,8 @@ const processQRCheckin = async (req, res) => {
       success: true,
       message: 'Check-in successful',
       member: {
-        firstName: decrypt(member.firstName),
-        lastName: decrypt(member.lastName),
+        firstName: member.firstName,
+        lastName: member.lastName,
         belt: member.belt?.name
       }
     });

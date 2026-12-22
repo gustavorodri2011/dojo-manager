@@ -66,7 +66,7 @@ Solo existen plantillas versionadas; los valores reales van en archivos `.env` i
 - `backend/.env.example`: `PORT`, `NODE_ENV`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `ENCRYPTION_KEY`, `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_USER`, `EMAIL_PASS`.
 - `frontend/.env.example`: `VITE_API_URL=http://localhost:5000/api`.
 
-`frontend/src/services/api.js` usa `import.meta.env.VITE_API_URL` con fallback a `http://localhost:5000/api`. `backend/src/utils/encryption.js` lee `ENCRYPTION_KEY`; `backend/src/middleware/auth.js` y `authController.js` usan `JWT_SECRET` / `JWT_EXPIRES_IN`.
+`frontend/src/services/api.js` usa `import.meta.env.VITE_API_URL` con fallback a `http://localhost:5000/api`. `backend/src/utils/encryption.js` **exige** `ENCRYPTION_KEY` (falla al arrancar si falta); `backend/src/middleware/auth.js` y `authController.js` usan `JWT_SECRET` / `JWT_EXPIRES_IN`.
 
 ## 6. Modelo de datos e invariantes
 
