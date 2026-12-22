@@ -76,10 +76,10 @@ Estas inconsistencias están detectadas. **NO DEBEN** replicarse en código nuev
 
 | Ámbito | Situación detectada |
 | --- | --- |
-| `services/cronService.js` | `findOverdueMembers` consulta `status: 'active'` y `Payment.month` / `Payment.year`, pero los modelos usan `isActive` y `monthYear` (`YYYY-MM`) |
 | Cifrado | Solo los controllers que consultan `Member` directamente (`qrController`, `alertController`, `reportsController`) llaman `decrypt()` de más: el hook `afterFind` ya descifra esos resultados. Los `decrypt()` sobre miembros cargados con `include` (`classController`, `graduationController`, `paymentController`, `reportsController`) son **necesarios**, porque Sequelize v6 no ejecuta `afterFind` en modelos incluidos |
 | Seguridad | `utils/encryption.js` admite una clave por defecto hardcodeada; `emailService.js` tiene `debug: true`, logs de configuración y `tls.rejectUnauthorized: false` |
 | Nomenclatura | Coexisten "Dojo Manager", "Dojo Lanza Mexicana" y "DOJO LANZA MEXICO" |
+| Tooling | El script `dev` del backend usa `nodemon`, que no está en `devDependencies`; usar `pnpm start` hasta su corrección |
 | Calidad | No hay suite de tests (`pnpm test` del backend falla a propósito) ni workflows de CI |
 
 ## 10. Definition of Done
