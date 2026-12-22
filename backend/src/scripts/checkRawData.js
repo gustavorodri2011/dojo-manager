@@ -8,7 +8,7 @@ const checkRawData = async () => {
     console.log('🔍 Checking raw data in database...');
     
     const [results] = await sequelize.query('SELECT * FROM "Members" ORDER BY id DESC LIMIT 1');
-    console.log('📊 Raw database data (no hooks):', results[0]);
+    console.log('📊 Raw rows found (no hooks):', results.length);
     
     process.exit(0);
   } catch (error) {

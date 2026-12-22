@@ -1,7 +1,11 @@
 const CryptoJS = require('crypto-js');
 
-// Clave de encriptación desde variables de entorno
-const ENCRYPTION_KEY = process.env.ENCRYPTION_KEY || 'default-key-change-this-in-production';
+// Clave de encriptación obligatoria desde variables de entorno
+const ENCRYPTION_KEY = process.env.ENCRYPTION_KEY;
+
+if (!ENCRYPTION_KEY) {
+  throw new Error('ENCRYPTION_KEY must be defined in the environment');
+}
 
 /**
  * Encripta un texto usando AES-256

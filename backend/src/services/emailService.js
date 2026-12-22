@@ -11,20 +11,8 @@ const createTransporter = () => {
     auth: {
       user: process.env.EMAIL_USER,
       pass: process.env.EMAIL_PASS
-    },
-    // Configuraciones adicionales para servidores locales
-    tls: {
-      rejectUnauthorized: false // Acepta certificados auto-firmados
-    },
-    debug: true, // Habilita logs de debug
-    logger: true // Habilita logging
+    }
   };
-
-  console.log('Email config:', {
-    host: config.host,
-    port: config.port,
-    user: config.auth.user
-  });
 
   return nodemailer.createTransport(config);
 };
@@ -36,7 +24,6 @@ const createTransporter = () => {
  */
 const sendOverduePaymentEmail = async (member, monthYear) => {
   if (!member.email) {
-    console.log(`Member ${member.firstName} ${member.lastName} has no email`);
     return;
   }
 
@@ -102,14 +89,11 @@ const sendOverduePaymentEmail = async (member, monthYear) => {
   };
 
   try {
-    console.log(`Attempting to send email to: ${member.email}`);
     const info = await transporter.sendMail(mailOptions);
-    console.log(`Email sent successfully to ${member.email}. Message ID: ${info.messageId}`);
-    console.log('Email info:', info);
+    console.log(`Overdue payment email sent. Message ID: ${info.messageId}`);
     return true;
   } catch (error) {
-    console.error(`Error sending email to ${member.email}:`, error.message);
-    console.error('Full error:', error);
+    console.error('Error sending overdue payment email:', error.message);
     return false;
   }
 };
