@@ -48,7 +48,7 @@ Dependencias declaradas en el frontend: react, react-router-dom, axios, chart.js
 | --- | --- |
 | Base de datos local | `docker-compose up -d` (desde la raíz) |
 | Instalar dependencias | `pnpm install` dentro de `backend/` y dentro de `frontend/` |
-| Backend en desarrollo | `cd backend && pnpm run dev` (nodemon) |
+| Backend en desarrollo | `cd backend && pnpm start` (`node src/server.js`; el script `dev` usa `nodemon`, no declarado como dependencia) |
 | Backend en producción | `cd backend && pnpm start` |
 | Migración de cifrado | `cd backend && pnpm run migrate-encryption` |
 | Frontend en desarrollo | `cd frontend && pnpm dev` (Vite, puerto 5173 por defecto) |

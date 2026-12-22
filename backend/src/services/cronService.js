@@ -8,14 +8,12 @@ const { sendBulkOverdueEmails } = require('./emailService');
  * Encuentra miembros con pagos atrasados
  */
 const findOverdueMembers = async () => {
-  const currentDate = new Date();
-  const currentMonth = currentDate.getMonth() + 1;
-  const currentYear = currentDate.getFullYear();
+  const monthYear = new Date().toISOString().slice(0, 7); // YYYY-MM
   
   // Buscar miembros activos
   const activeMembers = await Member.findAll({
     where: {
-      status: 'active'
+      isActive: true
     }
   });
 
@@ -26,15 +24,14 @@ const findOverdueMembers = async () => {
     const hasCurrentPayment = await Payment.findOne({
       where: {
         memberId: member.id,
-        month: currentMonth,
-        year: currentYear
+        monthYear
       }
     });
 
     if (!hasCurrentPayment) {
       overdueMembers.push({
         ...member.toJSON(),
-        overdueMonth: `${currentMonth.toString().padStart(2, '0')}/${currentYear}`
+        overdueMonth: monthYear
       });
     }
   }
@@ -60,8 +57,7 @@ const scheduleOverdueAlerts = () => {
 
       console.log(`📧 Found ${overdueMembers.length} members with overdue payments`);
       
-      const currentDate = new Date();
-      const monthYear = `${(currentDate.getMonth() + 1).toString().padStart(2, '0')}/${currentDate.getFullYear()}`;
+      const monthYear = new Date().toISOString().slice(0, 7); // YYYY-MM
       
       const results = await sendBulkOverdueEmails(overdueMembers, monthYear);
       
@@ -98,8 +94,7 @@ const scheduleWeeklyReminders = () => {
 
       console.log(`📧 Sending weekly reminders to ${overdueMembers.length} members`);
       
-      const currentDate = new Date();
-      const monthYear = `${(currentDate.getMonth() + 1).toString().padStart(2, '0')}/${currentDate.getFullYear()}`;
+      const monthYear = new Date().toISOString().slice(0, 7); // YYYY-MM
       
       const results = await sendBulkOverdueEmails(overdueMembers, monthYear);
       
@@ -113,20 +108,28 @@ const scheduleWeeklyReminders = () => {
   console.log('⏰ Weekly payment reminders scheduled for Fridays at 10:00 AM');
 };
 
+let cronJobsInitialized = false;
+
 /**
  * Inicializa todos los trabajos programados
  */
 const initializeCronJobs = () => {
+  if (cronJobsInitialized) {
+    console.log('ℹ️ Cron jobs already initialized');
+    return;
+  }
   scheduleOverdueAlerts();
   scheduleWeeklyReminders();
+  cronJobsInitialized = true;
   console.log('🚀 All cron jobs initialized successfully');
 };
 
 /**
- * Detiene todos los trabajos programados
+ * Detiene y elimina todos los trabajos programados
  */
 const stopAllCronJobs = () => {
-  cron.getTasks().forEach(task => task.stop());
+  cron.getTasks().forEach(task => task.destroy());
+  cronJobsInitialized = false;
   console.log('⏹️ All cron jobs stopped');
 };
 
