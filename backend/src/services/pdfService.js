@@ -1,4 +1,5 @@
 const { jsPDF } = require('jspdf');
+const { getDojoConfig } = require('../config/dojoConfig');
 
 /**
  * Genera un recibo PDF para un pago
@@ -8,6 +9,7 @@ const { jsPDF } = require('jspdf');
  */
 const generateReceiptPDF = (payment, member) => {
   const doc = new jsPDF();
+  const { name, logoDataUrl } = getDojoConfig();
   
   // Configuración del documento
   const pageWidth = doc.internal.pageSize.width;
@@ -15,9 +17,19 @@ const generateReceiptPDF = (payment, member) => {
   let yPosition = 30;
 
   // Encabezado del dojo
+  if (logoDataUrl) {
+    try {
+      const format = logoDataUrl.startsWith('data:image/png') ? 'PNG' : 'JPEG';
+      doc.addImage(logoDataUrl, format, pageWidth / 2 - 10, yPosition - 10, 20, 20);
+      yPosition += 15;
+    } catch (error) {
+      console.warn('Could not add dojo logo to receipt:', error.message);
+    }
+  }
+
   doc.setFontSize(20);
   doc.setFont(undefined, 'bold');
-  doc.text('DOJO LANZA MEXICO', pageWidth / 2, yPosition, { align: 'center' });
+  doc.text(name, pageWidth / 2, yPosition, { align: 'center' });
   
   yPosition += 10;
   doc.setFontSize(12);

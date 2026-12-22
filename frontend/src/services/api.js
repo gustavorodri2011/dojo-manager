@@ -25,6 +25,14 @@ api.interceptors.response.use(
   }
 );
 
+export const healthAPI = {
+  getHealth: () => api.get('/health'),
+};
+
+export const configAPI = {
+  getBranding: () => api.get('/config'),
+};
+
 export const authAPI = {
   login: (credentials) => api.post('/auth/login', credentials),
   getProfile: () => api.get('/auth/profile'),

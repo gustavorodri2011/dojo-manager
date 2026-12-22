@@ -1,4 +1,17 @@
 const nodemailer = require('nodemailer');
+const path = require('path');
+const { getDojoConfig, getLogoPath } = require('../config/dojoConfig');
+
+/**
+ * Escapa texto para insertarlo de forma segura en la plantilla HTML.
+ */
+const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;'
+}[char]));
 
 /**
  * Configuración del transportador de email
@@ -28,15 +41,27 @@ const sendOverduePaymentEmail = async (member, monthYear) => {
   }
 
   const transporter = createTransporter();
+  const { name, logoDataUrl } = getDojoConfig();
+  const logoPath = getLogoPath();
+  const emailName = name.replace(/[\r\n"<>]/g, '').trim();
+  const dojoName = escapeHtml(name);
+  const brandMark = logoDataUrl
+    ? `<img src="cid:dojo-logo" alt="${dojoName}" style="height: 48px; max-width: 120px; object-fit: contain; margin-bottom: 8px;">`
+    : '<span style="font-size: 32px;">🥋</span>';
   
   const mailOptions = {
-    from: `"🥋 Dojo Lanza Mexicana" <${process.env.EMAIL_USER}>`,
+    from: `"🥋 ${emailName}" <${process.env.EMAIL_USER}>`,
     to: member.email,
-    subject: 'Recordatorio de Pago - Dojo Lanza Mexicana',
+    subject: `Recordatorio de Pago - ${emailName}`,
+    // El logo local se incrusta como imagen CID para que el cliente de correo no necesite una URL pública
+    attachments: logoDataUrl && logoPath
+      ? [{ filename: path.basename(logoPath), path: logoPath, cid: 'dojo-logo' }]
+      : [],
     html: `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
         <div style="background: linear-gradient(135deg, #1e3a8a, #7c3aed); color: white; padding: 20px; text-align: center;">
-          <h1 style="margin: 0; font-size: 24px;">🥋 Dojo Lanza Mexicana</h1>
+          ${brandMark}
+          <h1 style="margin: 0; font-size: 24px;">${dojoName}</h1>
           <p style="margin: 10px 0 0 0;">Sistema de Gestión de Cuotas</p>
         </div>
         
@@ -81,7 +106,7 @@ const sendOverduePaymentEmail = async (member, monthYear) => {
         </div>
         
         <div style="background: #374151; color: #9ca3af; padding: 20px; text-align: center; font-size: 12px;">
-          <p style="margin: 0;">© 2024 Dojo Lanza Mexicana - Sistema de Gestión de Cuotas</p>
+          <p style="margin: 0;">© 2024 ${dojoName} - Sistema de Gestión de Cuotas</p>
           <p style="margin: 5px 0 0 0;">Este es un mensaje automático, por favor no responder a este email.</p>
         </div>
       </div>

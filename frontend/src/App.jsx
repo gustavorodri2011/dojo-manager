@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { BrandingProvider } from './context/BrandingContext';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import Members from './pages/Members';
@@ -29,75 +30,77 @@ const ProtectedRoute = ({ children }) => {
 function App() {
   return (
     <AuthProvider>
-      <Router>
-        <Routes>
-          <Route path="/login" element={<Login />} />
-          <Route path="/" element={<Navigate to="/dashboard" />} />
-          <Route path="/dashboard" element={
-            <ProtectedRoute>
-              <Layout>
-                <Dashboard />
-              </Layout>
-            </ProtectedRoute>
-          } />
-          <Route path="/members" element={
-            <ProtectedRoute>
-              <Layout>
-                <Members />
-              </Layout>
-            </ProtectedRoute>
-          } />
-          <Route path="/payments" element={
-            <ProtectedRoute>
-              <Layout>
-                <Payments />
-              </Layout>
-            </ProtectedRoute>
-          } />
-          <Route path="/alerts" element={
-            <ProtectedRoute>
-              <Layout>
-                <Alerts />
-              </Layout>
-            </ProtectedRoute>
-          } />
-          <Route path="/reports" element={
-            <ProtectedRoute>
-              <Layout>
-                <Reports />
-              </Layout>
-            </ProtectedRoute>
-          } />
-          <Route path="/classes" element={
-            <ProtectedRoute>
-              <Layout>
-                <Classes />
-              </Layout>
-            </ProtectedRoute>
-          } />
-          <Route path="/graduations" element={
-            <ProtectedRoute>
-              <Layout>
-                <Graduations />
-              </Layout>
-            </ProtectedRoute>
-          } />
-          <Route path="/qr-checkin" element={
-            <ProtectedRoute>
-              <Layout>
-                <QRCheckin />
-              </Layout>
-            </ProtectedRoute>
-          } />
-          <Route path="/member-qr" element={
-            <ProtectedRoute>
-              <Layout>
-                <MemberQR />
-              </Layout>
-            </ProtectedRoute>
-          } />
-        </Routes>
-      </Router>
+      <BrandingProvider>
+        <Router>
+          <Routes>
+            <Route path="/login" element={<Login />} />
+            <Route path="/" element={<Navigate to="/dashboard" />} />
+            <Route path="/dashboard" element={
+              <ProtectedRoute>
+                <Layout>
+                  <Dashboard />
+                </Layout>
+              </ProtectedRoute>
+            } />
+            <Route path="/members" element={
+              <ProtectedRoute>
+                <Layout>
+                  <Members />
+                </Layout>
+              </ProtectedRoute>
+            } />
+            <Route path="/payments" element={
+              <ProtectedRoute>
+                <Layout>
+                  <Payments />
+                </Layout>
+              </ProtectedRoute>
+            } />
+            <Route path="/alerts" element={
+              <ProtectedRoute>
+                <Layout>
+                  <Alerts />
+                </Layout>
+              </ProtectedRoute>
+            } />
+            <Route path="/reports" element={
+              <ProtectedRoute>
+                <Layout>
+                  <Reports />
+                </Layout>
+              </ProtectedRoute>
+            } />
+            <Route path="/classes" element={
+              <ProtectedRoute>
+                <Layout>
+                  <Classes />
+                </Layout>
+              </ProtectedRoute>
+            } />
+            <Route path="/graduations" element={
+              <ProtectedRoute>
+                <Layout>
+                  <Graduations />
+                </Layout>
+              </ProtectedRoute>
+            } />
+            <Route path="/qr-checkin" element={
+              <ProtectedRoute>
+                <Layout>
+                  <QRCheckin />
+                </Layout>
+              </ProtectedRoute>
+            } />
+            <Route path="/member-qr" element={
+              <ProtectedRoute>
+                <Layout>
+                  <MemberQR />
+                </Layout>
+              </ProtectedRoute>
+            } />
+          </Routes>
+        </Router>
+      </BrandingProvider>
     </AuthProvider>
   );
 }
