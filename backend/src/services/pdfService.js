@@ -34,7 +34,7 @@ const generateReceiptPDF = (payment, member) => {
   yPosition += 10;
   doc.setFontSize(12);
   doc.setFont(undefined, 'normal');
-  doc.text('Sistema de Gestión de Cuotas', pageWidth / 2, yPosition, { align: 'center' });
+  doc.text('Gestión de Mensualidades', pageWidth / 2, yPosition, { align: 'center' });
   
   // Línea separadora
   yPosition += 15;
@@ -62,7 +62,7 @@ const generateReceiptPDF = (payment, member) => {
   
   // Información del miembro
   doc.setFont(undefined, 'bold');
-  doc.text('DATOS DEL MIEMBRO:', margin, yPosition);
+  doc.text('DATOS DEL ALUMNO:', margin, yPosition);
   yPosition += 10;
   
   doc.setFont(undefined, 'normal');
@@ -74,7 +74,7 @@ const generateReceiptPDF = (payment, member) => {
     yPosition += 8;
   }
   
-  doc.text(`Cinturón: ${member.belt}`, margin + 10, yPosition);
+  doc.text(`Cinturón: ${member.belt?.name || 'Sin cinturón'}`, margin + 10, yPosition);
   yPosition += 20;
   
   // Información del pago
