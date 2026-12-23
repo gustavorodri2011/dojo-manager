@@ -105,7 +105,7 @@ Base: `/api`. Todas las rutas salvo `POST /auth/login` y `GET /health` pasan por
 | `alerts` | `POST /send-overdue`, `POST /schedule`, `GET /test-email` |
 | `stats` | `GET /dashboard`, `/monthly-revenue`, `/belt-distribution`, `/payment-methods` |
 | `config` | `GET /` |
-| `reports` | `GET /income`, `/members`, `/overdue` (JSON o Excel con `format=excel`) |
+| `reports` | `GET /income`, `/members`, `/attendance`, `/overdue` (JSON o Excel con `format=excel`) |
 
 `backend/API_ENDPOINTS.md` documenta los grupos de la API, incluidos `health` y `config`; el espejo en el frontend es `frontend/src/services/api.js`.
 

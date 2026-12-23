@@ -1,8 +1,13 @@
-const { Member, Payment, BeltLevel } = require('../models');
+const { Member, Payment, Attendance, Class, BeltLevel } = require('../models');
 const { Op } = require('sequelize');
 const { decrypt } = require('../utils/encryption');
 const { getDojoConfig } = require('../config/dojoConfig');
 const XLSX = require('xlsx');
+
+const MONTH_NAMES = [
+  'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+  'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'
+];
 
 /**
  * Genera reporte de ingresos por período
@@ -212,6 +217,86 @@ const getOverdueReport = async (req, res) => {
 };
 
 /**
+ * Genera reporte de asistencias de un miembro en un mes
+ */
+const getAttendanceReport = async (req, res) => {
+  try {
+    const { memberId, format = 'json' } = req.query;
+    const month = String(req.query.month || '').toLowerCase().trim();
+    const year = parseInt(req.query.year, 10) || new Date().getFullYear();
+    const monthIndex = MONTH_NAMES.indexOf(month);
+
+    const member = await Member.findByPk(memberId);
+    if (!member) {
+      return res.status(404).json({ message: 'Member not found' });
+    }
+
+    const monthNumber = String(monthIndex + 1).padStart(2, '0');
+    const startDate = `${year}-${monthNumber}-01`;
+    const nextMonth = new Date(Date.UTC(year, monthIndex + 1, 1)).toISOString().split('T')[0];
+    const endDate = new Date(Date.UTC(year, monthIndex + 1, 0)).toISOString().split('T')[0];
+
+    const attendances = await Attendance.findAll({
+      where: {
+        memberId,
+        attendanceDate: { [Op.gte]: startDate, [Op.lt]: nextMonth }
+      },
+      include: [{
+        model: Class,
+        as: 'class',
+        attributes: ['id', 'name', 'instructor', 'dayOfWeek', 'startTime', 'endTime']
+      }],
+      order: [['attendanceDate', 'ASC'], ['id', 'ASC']]
+    });
+
+    const attendanceData = attendances.map(att => ({
+      id: att.id,
+      attendanceDate: att.attendanceDate,
+      status: att.status,
+      notes: att.notes,
+      class: att.class ? {
+        id: att.class.id,
+        name: att.class.name,
+        instructor: att.class.instructor,
+        dayOfWeek: att.class.dayOfWeek,
+        startTime: att.class.startTime,
+        endTime: att.class.endTime
+      } : null
+    }));
+
+    const reportData = {
+      filters: { memberId, month, year },
+      member: {
+        id: member.id,
+        firstName: member.firstName,
+        lastName: member.lastName,
+        email: member.email
+      },
+      period: { month, year, startDate, endDate },
+      totalAttendances: attendanceData.length,
+      attendances: attendanceData
+    };
+
+    if (format === 'excel') {
+      return generateExcelReport(res, 'Reporte_Asistencia', attendanceData, [
+        { key: 'attendanceDate', header: 'Fecha' },
+        { key: 'class.name', header: 'Clase' },
+        { key: 'class.dayOfWeek', header: 'Día' },
+        { key: 'class.startTime', header: 'Hora Inicio' },
+        { key: 'class.endTime', header: 'Hora Fin' },
+        { key: 'status', header: 'Estado' },
+        { key: 'notes', header: 'Notas' }
+      ]);
+    }
+
+    res.json(reportData);
+  } catch (error) {
+    console.error('Error generating attendance report:', error);
+    res.status(500).json({ message: 'Error generating report' });
+  }
+};
+
+/**
  * Genera archivo Excel
  */
 const generateExcelReport = (res, filename, data, columns) => {
@@ -245,5 +330,7 @@ const generateExcelReport = (res, filename, data, columns) => {
 module.exports = {
   getIncomeReport,
   getMembersReport,
-  getOverdueReport
+  getOverdueReport,
+  getAttendanceReport,
+  MONTH_NAMES
 };

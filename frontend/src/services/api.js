@@ -70,9 +70,11 @@ export const reportsAPI = {
   getIncomeReport: (params) => api.get('/reports/income', { params }),
   getMembersReport: (params) => api.get('/reports/members', { params }),
   getOverdueReport: (params) => api.get('/reports/overdue', { params }),
+  getAttendanceReport: (params) => api.get('/reports/attendance', { params }),
   downloadIncomeExcel: (params) => api.get('/reports/income', { params: { ...params, format: 'excel' }, responseType: 'blob' }),
   downloadMembersExcel: (params) => api.get('/reports/members', { params: { ...params, format: 'excel' }, responseType: 'blob' }),
-  downloadOverdueExcel: (params) => api.get('/reports/overdue', { params: { ...params, format: 'excel' }, responseType: 'blob' })
+  downloadOverdueExcel: (params) => api.get('/reports/overdue', { params: { ...params, format: 'excel' }, responseType: 'blob' }),
+  downloadAttendanceExcel: (params) => api.get('/reports/attendance', { params: { ...params, format: 'excel' }, responseType: 'blob' })
 };
 
 export const classesAPI = {

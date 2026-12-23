@@ -620,7 +620,7 @@ Estadísticas de métodos de pago del mes actual.
 
 ## 📑 Reportes
 
-Los tres reportes aceptan `format=excel` para devolver un archivo `.xlsx` (`Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`) en lugar de JSON.
+Los cuatro reportes aceptan `format=excel` para devolver un archivo `.xlsx` (`Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`) en lugar de JSON.
 
 ### GET /reports/income
 Reporte de ingresos por período.
@@ -681,6 +681,43 @@ Reporte de miembros.
   ]
 }
 ```
+
+### GET /reports/attendance
+Reporte de las asistencias registradas de un miembro en un mes. Solo incluye los registros existentes en `Attendance`; el límite superior del período es exclusivo.
+
+**Query Parameters:**
+- `memberId` (number, requerido): ID del miembro
+- `month` (string, requerido): nombre del mes en español (`enero` … `diciembre`, sin distinción de mayúsculas)
+- `year` (number): año de 2000 a 2100; por defecto el año en curso
+- `format` (string): `json` (por defecto) o `excel`
+
+**Response:**
+```json
+{
+  "filters": { "memberId": "1", "month": "octubre", "year": 2024 },
+  "member": { "id": 1, "firstName": "Juan", "lastName": "Pérez", "email": "juan@example.com" },
+  "period": { "month": "octubre", "year": 2024, "startDate": "2024-10-01", "endDate": "2024-10-31" },
+  "totalAttendances": 2,
+  "attendances": [
+    {
+      "id": 1,
+      "attendanceDate": "2024-10-02",
+      "status": "presente",
+      "notes": "",
+      "class": {
+        "id": 1,
+        "name": "Kihon",
+        "instructor": "Sensei",
+        "dayOfWeek": "miercoles",
+        "startTime": "18:00:00",
+        "endTime": "19:00:00"
+      }
+    }
+  ]
+}
+```
+
+Con `format=excel` las columnas son: Fecha, Clase, Día, Hora Inicio, Hora Fin, Estado y Notas. Parámetros inválidos devuelven `400` y un miembro inexistente `404`.
 
 ### GET /reports/overdue
 Reporte de miembros con pagos atrasados del período actual.
