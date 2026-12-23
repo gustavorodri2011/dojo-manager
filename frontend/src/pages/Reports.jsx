@@ -345,7 +345,7 @@ const Reports = () => {
             </div>
           )}
 
-          <div className="text-sm text-gray-500">
+          <div className="text-sm text-green-700 bg-green-100 mt-3 p-2">
             Reporte generado exitosamente. Use el botón "Descargar Excel" para obtener el archivo completo.
           </div>
         </div>
